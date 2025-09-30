@@ -1,0 +1,381 @@
+﻿@{
+    ViewData["Title"] = "Calendar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- FullCalendar CSS dari CDN -->
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+
+<style>
+    #calendar {
+        min-height: 700px;
+        padding: 20px;
+    }
+
+    .fc-color-picker {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .fc-color-picker > li {
+            float: left;
+            font-size: 30px;
+            margin-right: 5px;
+            line-height: 30px;
+        }
+
+            .fc-color-picker > li .fa-square {
+                transition: transform .2s ease-in-out;
+            }
+
+                .fc-color-picker > li .fa-square:hover {
+                    transform: rotate(15deg);
+                }
+
+    #external-events {
+        padding-left: 0;
+    }
+
+        #external-events .external-event {
+            border-radius: 4px;
+            cursor: move;
+            font-weight: 700;
+            margin-bottom: 4px;
+            padding: 5px 10px;
+        }
+
+    /* Calendar styling */
+    .fc .fc-daygrid-day-number {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .fc-event {
+        border-radius: 3px;
+        font-size: 12px;
+    }
+
+    .fc-daygrid-event {
+        padding: 2px 4px;
+    }
+
+    /* Midnight Blue + Burnt Orange Color Scheme */
+    .bg-midnight-blue {
+        background-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-burnt-orange {
+        background-color: #cc5500 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-light-blue {
+        background-color: #2d3e50 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-accent-orange {
+        background-color: #e76f00 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-accent-blue {
+        background-color: #3d5a80 !important;
+        color: #ffffff !important;
+    }
+
+    /* Color picker midnight */
+    .text-midnight-primary {
+        color: #1a2332 !important;
+    }
+
+    .text-burnt-orange {
+        color: #cc5500 !important;
+    }
+
+    .text-light-blue {
+        color: #2d3e50 !important;
+    }
+
+    .text-accent-orange {
+        color: #e76f00 !important;
+    }
+
+    .text-accent-blue {
+        color: #3d5a80 !important;
+    }
+
+    /* Button midnight */
+    .btn-midnight-primary {
+        background-color: #1a2332 !important;
+        border-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+
+        .btn-midnight-primary:hover {
+            background-color: #0f1419 !important;
+            border-color: #0f1419 !important;
+        }
+
+    /* Card header midnight */
+    .card-midnight-primary .card-header {
+        background-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+</style>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Left: External Events -->
+            <div class="col-md-3">
+                <div class="sticky-top mb-3">
+                    <div class="card">
+                        <div class="card-header" style="background-color: #2d3e50; color: #ffffff;"><h4 class="card-title">Draggable Events</h4></div>
+                        <div class="card-body">
+                            <div id="external-events">
+                                <div class="external-event bg-light-blue">Lunch</div>
+                                <div class="external-event bg-accent-orange">Go home</div>
+                                <div class="external-event bg-accent-blue">Do homework</div>
+                                <div class="external-event bg-midnight-blue">Work on UI design</div>
+                                <div class="external-event bg-burnt-orange">Sleep tight</div>
+                                <div class="checkbox mt-2">
+                                    <label><input type="checkbox" id="drop-remove"> remove after drop</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header" style="background-color: #cc5500; color: #ffffff;"><h3 class="card-title">Create Event</h3></div>
+                        <div class="card-body">
+                            <div class="btn-group mb-2" style="width: 100%;">
+                                <ul class="fc-color-picker" id="color-chooser">
+                                    <li><a class="text-midnight-primary" href="#" data-color="#1a2332"><i class="fas fa-square"></i></a></li>
+                                    <li><a class="text-burnt-orange" href="#" data-color="#cc5500"><i class="fas fa-square"></i></a></li>
+                                    <li><a class="text-light-blue" href="#" data-color="#2d3e50"><i class="fas fa-square"></i></a></li>
+                                    <li><a class="text-accent-orange" href="#" data-color="#e76f00"><i class="fas fa-square"></i></a></li>
+                                    <li><a class="text-accent-blue" href="#" data-color="#3d5a80"><i class="fas fa-square"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="input-group">
+                                <input id="new-event" type="text" class="form-control" placeholder="Event Title">
+                                <div class="input-group-append">
+                                    <button id="add-new-event" type="button" class="btn btn-midnight-primary">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Calendar -->
+            <div class="col-md-9">
+                <div class="card card-midnight-primary">
+                    <div class="card-body p-0">
+                        <div id="calendar"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <!-- FullCalendar JS dari CDN -->
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales-all.min.js'></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Initialize draggable events
+            var containerEl = document.getElementById('external-events');
+            var checkbox = document.getElementById('drop-remove');
+
+            new FullCalendar.Draggable(containerEl, {
+                itemSelector: '.external-event',
+                eventData: function(eventEl) {
+                    return {
+                        title: eventEl.innerText.trim(),
+                        backgroundColor: window.getComputedStyle(eventEl).backgroundColor,
+                        borderColor: window.getComputedStyle(eventEl).backgroundColor,
+                        textColor: '#ffffff'
+                    };
+                }
+            });
+
+            // Initialize calendar - MONTHLY VIEW
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                initialView: 'dayGridMonth', // TAMPILAN BULANAN!
+                locale: 'id',
+                editable: true,
+                droppable: true,
+                selectable: true,
+                selectMirror: true,
+                dayMaxEvents: true,
+                weekends: true,
+                fixedWeekCount: false, // Hanya tampilkan minggu yang diperlukan
+                events: [
+                    // Contoh events dengan warna midnight blue + burnt orange
+                    {
+                        title: 'All Day Event',
+                        start: '2025-09-01',
+                        backgroundColor: '#cc5500',
+                        borderColor: '#cc5500',
+                        textColor: '#ffffff'
+                    },
+                    {
+                        title: 'Long Event',
+                        start: '2025-09-24',
+                        end: '2025-09-27',
+                        backgroundColor: '#e76f00',
+                        borderColor: '#e76f00',
+                        textColor: '#ffffff'
+                    },
+                    {
+                        title: 'Meeting',
+                        start: '2025-09-29T10:30:00',
+                        backgroundColor: '#2d3e50',
+                        borderColor: '#2d3e50',
+                        textColor: '#ffffff'
+                    },
+                    {
+                        title: 'Lunch',
+                        start: '2025-09-29T12:00:00',
+                        backgroundColor: '#3d5a80',
+                        borderColor: '#3d5a80',
+                        textColor: '#ffffff'
+                    },
+                    {
+                        title: 'Birthday Party',
+                        start: '2025-09-29T07:00:00',
+                        backgroundColor: '#2d3e50',
+                        borderColor: '#2d3e50',
+                        textColor: '#ffffff'
+                    },
+                    {
+                        title: 'Click for Google',
+                        start: '2025-09-29',
+                        backgroundColor: '#1a2332',
+                        borderColor: '#1a2332',
+                        textColor: '#ffffff'
+                    }
+                ],
+                eventClick: function(info) {
+                    if(confirm('Hapus event "' + info.event.title + '"?')) {
+                        info.event.remove();
+                    }
+                },
+                select: function(info) {
+                    var title = prompt('Nama Event:');
+                    if (title) {
+                        calendar.addEvent({
+                            title: title,
+                            start: info.startStr,
+                            end: info.endStr,
+                            allDay: info.allDay,
+                            backgroundColor: '#1a2332',
+                            borderColor: '#1a2332',
+                            textColor: '#ffffff'
+                        });
+                    }
+                    calendar.unselect();
+                },
+                drop: function(info) {
+                    if (checkbox.checked) {
+                        info.draggedEl.remove();
+                    }
+                },
+                eventDrop: function(info) {
+                    console.log('Event moved: ' + info.event.title);
+                }
+            });
+
+            calendar.render();
+            console.log('Calendar rendered in MONTHLY view!');
+
+            // Color picker dengan warna midnight
+            var currColor = '#1a2332';
+            $('#color-chooser > li > a').click(function(e) {
+                e.preventDefault();
+                currColor = $(this).data('color');
+                $('#add-new-event').css({
+                    'background-color': currColor,
+                    'border-color': currColor,
+                    'color': '#ffffff'
+                });
+            });
+
+            // Add new event
+            $('#add-new-event').click(function(e) {
+                e.preventDefault();
+                var val = $('#new-event').val().trim();
+                if (!val) {
+                    alert('Masukkan judul event!');
+                    return;
+                }
+
+                // Tambah ke calendar di tanggal hari ini
+                var today = new Date();
+                var dateStr = today.toISOString().split('T')[0];
+
+                calendar.addEvent({
+                    title: val,
+                    start: dateStr,
+                    allDay: true,
+                    backgroundColor: currColor,
+                    borderColor: currColor,
+                    textColor: '#ffffff'
+                });
+
+                // Tambah ke draggable list
+                var eventDiv = document.createElement('div');
+                eventDiv.className = 'external-event';
+                eventDiv.style.backgroundColor = currColor;
+                eventDiv.style.borderColor = currColor;
+                eventDiv.style.color = '#ffffff';
+                eventDiv.innerText = val;
+
+                containerEl.insertBefore(eventDiv, containerEl.firstChild);
+
+                // Re-init draggable
+                new FullCalendar.Draggable(containerEl, {
+                    itemSelector: '.external-event',
+                    eventData: function(eventEl) {
+                        return {
+                            title: eventEl.innerText.trim(),
+                            backgroundColor: window.getComputedStyle(eventEl).backgroundColor,
+                            borderColor: window.getComputedStyle(eventEl).backgroundColor,
+                            textColor: '#ffffff'
+                        };
+                    }
+                });
+
+                $('#new-event').val('');
+            });
+
+            // Enter to add
+            $('#new-event').keypress(function(e) {
+                if(e.which == 13) {
+                    $('#add-new-event').click();
+                }
+            });
+        });
+    </script>
+}

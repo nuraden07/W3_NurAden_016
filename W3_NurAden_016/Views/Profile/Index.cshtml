@@ -1,0 +1,282 @@
+﻿@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Custom Color Scheme */
+    .content {
+        background-color: #f4f6f9;
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .card {
+        background-color: #ffffff;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    .card-primary {
+        border-top: 3px solid #C1440E;
+    }
+
+    /* Card Headers with Different Colors */
+    .card-header {
+        padding: 15px 20px;
+        border-radius: 8px 8px 0 0;
+        font-size: 18px;
+        font-weight: 600;
+        border-bottom: none;
+    }
+
+    .header-midnight {
+        background-color: #1B263B;
+        color: #D9CAB3;
+    }
+
+    .header-orange {
+        background-color: #C1440E;
+        color: #D9CAB3;
+    }
+
+    .header-charcoal {
+        background-color: #2E2E2E;
+        color: #D9CAB3;
+    }
+
+    .card-title {
+        color: inherit;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .card-body {
+        color: #2E2E2E;
+        background-color: #ffffff;
+        padding: 20px;
+    }
+
+    .box-profile {
+        text-align: center;
+    }
+
+    .profile-username {
+        color: #2E2E2E;
+        font-weight: bold;
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    .text-primary {
+        color: #C1440E !important;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+        background-color: #C1440E;
+        border-color: #C1440E;
+        color: #ffffff;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 4px;
+    }
+
+        .btn-primary:hover {
+            background-color: #A03A0C;
+            border-color: #A03A0C;
+            color: #ffffff;
+        }
+
+    .btn-warning {
+        background-color: #C1440E;
+        border-color: #C1440E;
+        color: #ffffff;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 4px;
+    }
+
+        .btn-warning:hover {
+            background-color: #A03A0C;
+            border-color: #A03A0C;
+            color: #ffffff;
+        }
+
+    /* Form Controls */
+    .form-control {
+        background-color: #f8f9fa;
+        border: 1px solid #ddd;
+        color: #2E2E2E;
+        padding: 10px;
+        border-radius: 4px;
+    }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: #C1440E;
+            color: #2E2E2E;
+            box-shadow: 0 0 0 0.2rem rgba(193, 68, 14, 0.25);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #6c757d;
+            opacity: 0.7;
+        }
+
+    label {
+        color: #2E2E2E;
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    /* About Me Section */
+    hr {
+        border-top: 1px solid #e0e0e0;
+        margin: 15px 0;
+    }
+
+    strong {
+        color: #2E2E2E;
+        font-weight: 600;
+    }
+
+    .fas {
+        color: #C1440E;
+        margin-right: 8px;
+    }
+
+    strong .fas {
+        margin-right: 8px;
+    }
+
+    /* Profile Icon */
+    .fa-user-circle {
+        color: #C1440E;
+    }
+
+    /* Spacing */
+    .mr-1 {
+        margin-right: 0.25rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 1rem;
+    }
+</style>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Left Column -->
+            <div class="col-md-4">
+                <!-- Profile Image -->
+                <div class="card card-primary card-outline" style="background: #1B263B">
+                    <div class="card-body box-profile">
+                        <div class="text-center">
+                            <i class="fas fa-user-circle fa-5x text-primary"></i>
+                        </div>
+                        <h3 class="profile-username text-center">Nur Aden</h3>
+                        <p class="text-muted text-center">Member since 2025</p>
+                    </div>
+                </div>
+
+                <!-- About Me -->
+                <div class="card">
+                    <div class="card-header header-charcoal">
+                        <h3 class="card-title">About Me</h3>
+                    </div>
+                    <div class="card-body">
+                        <strong><i class="fas fa-user"></i> Username</strong>
+                        <p class="text-muted">nradenn</p>
+                        <hr>
+                        <strong><i class="fas fa-envelope"></i> Email</strong>
+                        <p class="text-muted">nuraden03@gmail.com</p>
+                        <hr>
+                        <strong><i class="fas fa-calendar"></i> Joined</strong>
+                        <p class="text-muted">September 2025</p>
+                        <hr>
+                        <strong><i class="fas fa-info-circle"></i> Bio</strong>
+                        <p class="text-muted">Tell us about yourself...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-md-8">
+                <!-- Edit Profile -->
+                <div class="card">
+                    <div class="card-header header-midnight">
+                        <h3 class="card-title">Edit Profile</h3>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" class="form-control" id="username" value="nradenn">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email address</label>
+                                <input type="email" class="form-control" id="email" value="nuraden03@gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="fullname">Full Name</label>
+                                <input type="text" class="form-control" id="fullname" value="Nur Aden">
+                            </div>
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea class="form-control" id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save mr-1"></i> Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Change Password -->
+                <div class="card">
+                    <div class="card-header header-orange">
+                        <h3 class="card-title">Change Password</h3>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" class="form-control" id="currentPassword" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" class="form-control" id="newPassword" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm new password">
+                            </div>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-key mr-1"></i> Change Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

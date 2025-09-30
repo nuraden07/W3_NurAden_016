@@ -1,0 +1,723 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .content .row {
+        margin-bottom: 20px;
+    }
+
+    #mapIndonesia {
+        height: 450px;
+        width: 100%;
+    }
+
+    /* Midnight Blue + Burnt Orange Color Scheme */
+    .bg-midnight-blue {
+        background-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-burnt-orange {
+        background-color: #cc5500 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-light-blue {
+        background-color: #2d3e50 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-dark-orange {
+        background-color: #a84400 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-accent-blue {
+        background-color: #3d5a80 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-accent-orange {
+        background-color: #e76f00 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-slate {
+        background-color: #4a5c6d !important;
+        color: #ffffff !important;
+    }
+
+    .badge-midnight-success {
+        background-color: #2d3e50 !important;
+        color: #ffffff !important;
+    }
+
+    .badge-midnight-danger {
+        background-color: #cc5500 !important;
+        color: #ffffff !important;
+    }
+
+    .badge-midnight-warning {
+        background-color: #e76f00 !important;
+        color: #ffffff !important;
+    }
+
+    .badge-midnight-info {
+        background-color: #3d5a80 !important;
+        color: #ffffff !important;
+    }
+
+    .badge-midnight-primary {
+        background-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+
+    .badge-midnight-secondary {
+        background-color: #4a5c6d !important;
+        color: #ffffff !important;
+    }
+
+    .card-midnight-success .card-header {
+        background-color: #2d3e50 !important;
+        color: #ffffff !important;
+    }
+
+    .card-midnight-info .card-header {
+        background-color: #3d5a80 !important;
+        color: #ffffff !important;
+    }
+
+    .card-midnight-warning .card-header {
+        background-color: #e76f00 !important;
+        color: #ffffff !important;
+    }
+
+    .card-midnight-danger .card-header {
+        background-color: #cc5500 !important;
+        color: #ffffff !important;
+    }
+
+    .card-midnight-primary .card-header {
+        background-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-gradient-midnight-success {
+        background: linear-gradient(180deg, #2d3e50 0%, #1a2332 100%) !important;
+        color: #ffffff !important;
+    }
+
+    .btn-midnight-primary {
+        background-color: #1a2332 !important;
+        border-color: #1a2332 !important;
+        color: #ffffff !important;
+    }
+
+        .btn-midnight-primary:hover {
+            background-color: #0f1419 !important;
+            border-color: #0f1419 !important;
+        }
+
+    .btn-midnight-success {
+        background-color: #2d3e50 !important;
+        border-color: #2d3e50 !important;
+        color: #ffffff !important;
+    }
+
+        .btn-midnight-success:hover {
+            background-color: #1a2332 !important;
+            border-color: #1a2332 !important;
+        }
+
+    .btn-midnight-danger {
+        background-color: #cc5500 !important;
+        border-color: #cc5500 !important;
+        color: #ffffff !important;
+    }
+
+        .btn-midnight-danger:hover {
+            background-color: #a84400 !important;
+            border-color: #a84400 !important;
+        }
+
+    .btn-midnight-info {
+        background-color: #3d5a80 !important;
+        border-color: #3d5a80 !important;
+        color: #ffffff !important;
+    }
+
+        .btn-midnight-info:hover {
+            background-color: #2d4460 !important;
+            border-color: #2d4460 !important;
+        }
+
+    .btn-midnight-secondary {
+        background-color: #4a5c6d !important;
+        border-color: #4a5c6d !important;
+        color: #ffffff !important;
+    }
+
+        .btn-midnight-secondary:hover {
+            background-color: #3a4a58 !important;
+            border-color: #3a4a58 !important;
+        }
+
+    .small-box h3, .small-box p {
+        color: #ffffff !important;
+    }
+
+    .small-box .icon {
+        color: rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .small-box-footer {
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        color: #ffffff !important;
+    }
+</style>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- Small boxes (Stat box) -->
+        <div class="row">
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-midnight-blue">
+                    <div class="inner"><h3>150</h3><p>New Orders</p></div>
+                    <div class="icon"><i class="ion ion-bag"></i></div>
+                    <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-burnt-orange">
+                    <div class="inner"><h3>53<sup style="font-size:20px">%</sup></h3><p>Bounce Rate</p></div>
+                    <div class="icon"><i class="ion ion-stats-bars"></i></div>
+                    <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-accent-blue">
+                    <div class="inner"><h3>44</h3><p>User Registrations</p></div>
+                    <div class="icon"><i class="ion ion-person-add"></i></div>
+                    <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-accent-orange">
+                    <div class="inner"><h3>65</h3><p>Unique Visitors</p></div>
+                    <div class="icon"><i class="ion ion-pie-graph"></i></div>
+                    <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card card-midnight-success">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-line"></i> Sales Overview</h3></div>
+                    <div class="card-body"><canvas id="salesChart" height="180"></canvas></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-midnight-info">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-pie"></i> Product Sales</h3></div>
+                    <div class="card-body"><canvas id="pieChart" height="180"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- To Do List + Calendar -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-midnight-blue text-white">
+                        <h3 class="card-title"><i class="ion ion-clipboard mr-1"></i> To Do List</h3>
+                    </div>
+                    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                        <ul id="todo-list" class="todo-list" data-widget="todo-list">
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task1"><label for="task1"></label></div>
+                                <span class="text">Design new landing page</span>
+                                <small class="badge badge-midnight-danger"><i class="far fa-clock"></i> 2 hours</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task2" checked><label for="task2"></label></div>
+                                <span class="text">Update database schema</span>
+                                <small class="badge badge-midnight-success"><i class="far fa-clock"></i> Completed</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task3"><label for="task3"></label></div>
+                                <span class="text">Review pull requests</span>
+                                <small class="badge badge-midnight-warning"><i class="far fa-clock"></i> 4 hours</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task4"><label for="task4"></label></div>
+                                <span class="text">Deploy to production</span>
+                                <small class="badge badge-midnight-info"><i class="far fa-clock"></i> 1 day</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task5"><label for="task5"></label></div>
+                                <span class="text">Write documentation</span>
+                                <small class="badge badge-midnight-secondary"><i class="far fa-clock"></i> 3 days</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task6"><label for="task6"></label></div>
+                                <span class="text">Test new features</span>
+                                <small class="badge badge-midnight-primary"><i class="far fa-clock"></i> 5 hours</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task7"><label for="task7"></label></div>
+                                <span class="text">Fix bugs in payment module</span>
+                                <small class="badge badge-midnight-danger"><i class="far fa-clock"></i> 6 hours</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task8"><label for="task8"></label></div>
+                                <span class="text">Conduct code review</span>
+                                <small class="badge badge-midnight-info"><i class="far fa-clock"></i> 2 days</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task9"><label for="task9"></label></div>
+                                <span class="text">Update security patches</span>
+                                <small class="badge badge-midnight-warning"><i class="far fa-clock"></i> 1 week</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                            <li>
+                                <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                                <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task10"><label for="task10"></label></div>
+                                <span class="text">Prepare monthly report</span>
+                                <small class="badge badge-midnight-success"><i class="far fa-clock"></i> 4 days</small>
+                                <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group">
+                            <input id="new-task" type="text" class="form-control" placeholder="Add new task...">
+                            <span class="input-group-append"><button id="add-task-btn" class="btn btn-midnight-primary"><i class="fas fa-plus"></i> Add</button></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card bg-gradient-midnight-success">
+                    <div class="card-header border-0">
+                        <h3 class="card-title" style="color: #ffffff;">
+                            <i class="far fa-calendar-alt"></i>
+                            Calendar
+                        </h3>
+                        <div class="card-tools">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-midnight-success btn-sm dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fas fa-bars"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right" role="menu">
+                                    <a href="#" class="dropdown-item">Add new event</a>
+                                    <a href="#" class="dropdown-item">Clear events</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="#" class="dropdown-item">View calendar</a>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-midnight-success btn-sm" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0">
+                        <div id="calendar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Chat + Latest Members -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card direct-chat direct-chat-primary">
+                    <div class="card-header bg-midnight-blue">
+                        <h3 class="card-title" style="color: #ffffff;"><i class="fas fa-comments"></i> Direct Chat</h3>
+                        <div class="card-tools">
+                            <span class="badge badge-midnight-primary">5</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="direct-chat-messages" style="height: 350px;">
+                            <div class="direct-chat-msg">
+                                <div class="direct-chat-infos clearfix">
+                                    <span class="direct-chat-name float-left">Alexander Pierce</span>
+                                    <span class="direct-chat-timestamp float-right">23 Jan 2:00 pm</span>
+                                </div>
+                                <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Alexander+Pierce&background=1a2332&color=ffffff&size=128" alt="User">
+                                <div class="direct-chat-text">Is this template really for free?</div>
+                            </div>
+                            <div class="direct-chat-msg right">
+                                <div class="direct-chat-infos clearfix">
+                                    <span class="direct-chat-name float-right">Sarah Bullock</span>
+                                    <span class="direct-chat-timestamp float-left">23 Jan 2:05 pm</span>
+                                </div>
+                                <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Sarah+Bullock&background=cc5500&color=ffffff&size=128" alt="User">
+                                <div class="direct-chat-text">You better believe it!</div>
+                            </div>
+                            <div class="direct-chat-msg">
+                                <div class="direct-chat-infos clearfix">
+                                    <span class="direct-chat-name float-left">Alexander Pierce</span>
+                                    <span class="direct-chat-timestamp float-right">23 Jan 5:37 pm</span>
+                                </div>
+                                <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Alexander+Pierce&background=1a2332&color=ffffff&size=128" alt="User">
+                                <div class="direct-chat-text">Working on a great new app!</div>
+                            </div>
+                            <div class="direct-chat-msg right">
+                                <div class="direct-chat-infos clearfix">
+                                    <span class="direct-chat-name float-right">John Doe</span>
+                                    <span class="direct-chat-timestamp float-left">23 Jan 6:15 pm</span>
+                                </div>
+                                <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=John+Doe&background=3d5a80&color=ffffff&size=128" alt="User">
+                                <div class="direct-chat-text">Count me in! When do we start?</div>
+                            </div>
+                            <div class="direct-chat-msg">
+                                <div class="direct-chat-infos clearfix">
+                                    <span class="direct-chat-name float-left">Sarah Bullock</span>
+                                    <span class="direct-chat-timestamp float-right">23 Jan 6:30 pm</span>
+                                </div>
+                                <img class="direct-chat-img" src="https://ui-avatars.com/api/?name=Sarah+Bullock&background=cc5500&color=ffffff&size=128" alt="User">
+                                <div class="direct-chat-text">Let's schedule a meeting tomorrow!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group">
+                            <input type="text" placeholder="Type Message ..." class="form-control">
+                            <span class="input-group-append"><button type="button" class="btn btn-midnight-primary">Send</button></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-users"></i> Latest Members</h3>
+                        <span class="badge badge-midnight-danger float-right">8 New</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="users-list clearfix">
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Alexander+Pierce&background=1a2332&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Alexander Pierce</a>
+                                <span class="users-list-date">Today</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Norman&background=cc5500&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Norman</a>
+                                <span class="users-list-date">Yesterday</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Jane&background=3d5a80&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Jane</a>
+                                <span class="users-list-date">12 Jan</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=John&background=e76f00&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">John</a>
+                                <span class="users-list-date">12 Jan</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Alexander&background=2d3e50&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Alexander</a>
+                                <span class="users-list-date">13 Jan</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Sarah&background=a84400&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Sarah</a>
+                                <span class="users-list-date">14 Jan</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Nora&background=4a5c6d&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Nora</a>
+                                <span class="users-list-date">15 Jan</span>
+                            </li>
+                            <li style="width: 25%; float: left; text-align: center; padding: 10px;">
+                                <img src="https://ui-avatars.com/api/?name=Nadia&background=1a2332&color=ffffff&size=128" alt="User" style="width: 100%; border-radius: 50%;">
+                                <a class="users-list-name" href="#">Nadia</a>
+                                <span class="users-list-date">15 Jan</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="#">View All Users</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Indonesia -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-midnight-primary">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-map-marked-alt"></i> Map Indonesia - Office Locations</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse" style="color: #ffffff;">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="mapIndonesia"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Orders Table -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-shopping-bag"></i> Latest Orders</h3>
+                        <div class="card-tools">
+                            <span class="badge badge-midnight-success">6 Orders Today</span>
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive p-0" style="max-height: 400px;">
+                        <table class="table table-hover text-nowrap table-striped" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Item</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer clearfix">
+                        <a href="#" class="btn btn-sm btn-midnight-info float-left">Place New Order</a>
+                        <a href="#" class="btn btn-sm btn-midnight-secondary float-right">View All Orders</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Progress -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-midnight-warning">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-tasks"></i> Project Progress</h3></div>
+                    <div class="card-body">
+                        <p>Website Redesign <span class="float-right"><b>80</b>/100</span></p>
+                        <div class="progress progress-sm mb-3"><div class="progress-bar" style="width: 80%; background-color: #2d3e50;"></div></div>
+
+                        <p>Mobile App Development <span class="float-right"><b>50</b>/100</span></p>
+                        <div class="progress progress-sm mb-3"><div class="progress-bar" style="width: 50%; background-color: #3d5a80;"></div></div>
+
+                        <p>Database Migration <span class="float-right"><b>20</b>/100</span></p>
+                        <div class="progress progress-sm mb-3"><div class="progress-bar" style="width: 20%; background-color: #cc5500;"></div></div>
+
+                        <p>API Integration <span class="float-right"><b>65</b>/100</span></p>
+                        <div class="progress progress-sm mb-3"><div class="progress-bar" style="width: 65%; background-color: #1a2332;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-midnight-danger">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-bar"></i> Monthly Revenue</h3></div>
+                    <div class="card-body"><canvas id="barChart" height="180"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <script>
+        $(function () {
+            // To Do List
+            let taskCounter = 11;
+            $("#add-task-btn").click(function () {
+                const taskText = $("#new-task").val().trim();
+                if (taskText !== "") {
+                    todoList.append(`<li>
+                        <span class="handle"><i class="fas fa-ellipsis-v"></i><i class="fas fa-ellipsis-v"></i></span>
+                        <div class="icheck-primary d-inline ml-2"><input type="checkbox" id="task${taskCounter}"><label for="task${taskCounter}"></label></div>
+                        <span class="text">${taskText}</span>
+                        <small class="badge badge-midnight-secondary"><i class="far fa-clock"></i> New</small>
+                        <button class="btn btn-midnight-danger btn-sm float-right delete-btn"><i class="fas fa-times"></i></button>
+                    </li>`);
+                    $("#new-task").val("");
+                    taskCounter++;
+                }
+            });
+            const todoList = $("#todo-list");
+            todoList.on("click", ".delete-btn", function () { $(this).closest("li").remove(); });
+
+            // Calendar with FullCalendar 5
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next',
+                    center: 'title',
+                    right: 'today'
+                },
+                height: 'auto',
+                editable: true,
+                selectable: true,
+                dayMaxEvents: true,
+                events: [
+                    { title: 'Meeting', start: '2025-10-01', backgroundColor: '#cc5500', borderColor: '#cc5500' },
+                    { title: 'Lunch Break', start: '2025-10-05', backgroundColor: '#3d5a80', borderColor: '#3d5a80' },
+                    { title: 'Project Deadline', start: '2025-10-10', backgroundColor: '#e76f00', borderColor: '#e76f00' },
+                    { title: 'Team Building', start: '2025-10-15', end: '2025-10-16', backgroundColor: '#2d3e50', borderColor: '#2d3e50' },
+                    { title: 'Client Presentation', start: '2025-10-20T10:30:00', backgroundColor: '#1a2332', borderColor: '#1a2332' },
+                    { title: 'Conference', start: '2025-10-25', end: '2025-10-27', backgroundColor: '#a84400', borderColor: '#a84400' }
+                ]
+            });
+            calendar.render();
+
+            // Map Indonesia
+            const map = L.map('mapIndonesia').setView([-2.5, 118], 5);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+                maxZoom: 18
+            }).addTo(map);
+
+            const offices = [
+                { name: 'Jakarta HQ', lat: -6.2088, lng: 106.8456, employees: 250, type: 'Headquarters' },
+                { name: 'Bandung Branch', lat: -6.9175, lng: 107.6191, employees: 80, type: 'Branch Office' },
+                { name: 'Surabaya Branch', lat: -7.2575, lng: 112.7521, employees: 120, type: 'Branch Office' },
+                { name: 'Yogyakarta Branch', lat: -7.7956, lng: 110.3695, employees: 45, type: 'Branch Office' },
+                { name: 'Bali Branch', lat: -8.3405, lng: 115.0920, employees: 60, type: 'Branch Office' },
+                { name: 'Medan Branch', lat: 3.5952, lng: 98.6722, employees: 70, type: 'Branch Office' },
+                { name: 'Makassar Branch', lat: -5.1477, lng: 119.4327, employees: 55, type: 'Branch Office' }
+            ];
+
+            offices.forEach(office => {
+                const color = office.type === 'Headquarters' ? '#cc5500' : '#1a2332';
+                const icon = L.divIcon({
+                    html: `<i class="fas fa-map-marker-alt" style="color: ${color}; font-size: 28px;"></i>`,
+                    className: 'custom-marker',
+                    iconSize: [30, 30]
+                });
+
+                L.marker([office.lat, office.lng], {icon: icon})
+                    .bindPopup(`<strong>${office.name}</strong><br>${office.type}<br>Employees: ${office.employees}`)
+                    .addTo(map);
+            });
+
+            // Sales Line Chart
+            new Chart($("#salesChart"), {
+                type: 'line',
+                data: {
+                    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'],
+                    datasets: [{
+                        label: 'Sales 2025',
+                        data: [65,59,80,81,56,85,90,70,95,100],
+                        backgroundColor: 'rgba(26, 35, 50, 0.2)',
+                        borderColor: '#1a2332',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true } }
+                }
+            });
+
+            // Pie Chart
+            new Chart($("#pieChart"), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Electronics', 'Clothing', 'Food', 'Books'],
+                    datasets: [{
+                        data: [300, 150, 100, 80],
+                        backgroundColor: ['#cc5500', '#1a2332', '#e76f00', '#3d5a80']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // Bar Chart
+            new Chart($("#barChart"), {
+                type: 'bar',
+                data: {
+                    labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000],
+                        backgroundColor: 'rgba(204, 85, 0, 0.8)',
+                        borderColor: '#cc5500',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // Latest Orders
+            const orders = [
+                {id: 'OR9842', customer: 'John Doe', item: 'Call of Duty IV', status: 'Shipped', color: 'midnight-success', amount: '$59.99', date: '30 Sep 2025'},
+                {id: 'OR1848', customer: 'Jane Smith', item: 'Samsung Smart TV', status: 'Pending', color: 'midnight-warning', amount: '$899.99', date: '30 Sep 2025'},
+                {id: 'OR7429', customer: 'Bob Johnson', item: 'iPhone 14 Pro', status: 'Delivered', color: 'midnight-info', amount: '$1,299.99', date: '29 Sep 2025'},
+                {id: 'OR3561', customer: 'Alice Williams', item: 'MacBook Pro', status: 'Processing', color: 'midnight-primary', amount: '$2,499.99', date: '29 Sep 2025'},
+                {id: 'OR8923', customer: 'Charlie Brown', item: 'AirPods Pro', status: 'Shipped', color: 'midnight-success', amount: '$249.99', date: '28 Sep 2025'},
+                {id: 'OR4457', customer: 'Diana Prince', item: 'PlayStation 5', status: 'Pending', color: 'midnight-warning', amount: '$499.99', date: '28 Sep 2025'},
+                {id: 'OR5632', customer: 'Michael Scott', item: 'Dell Monitor', status: 'Shipped', color: 'midnight-success', amount: '$349.99', date: '27 Sep 2025'},
+                {id: 'OR6891', customer: 'Emma Watson', item: 'iPad Pro', status: 'Delivered', color: 'midnight-info', amount: '$799.99', date: '27 Sep 2025'},
+                {id: 'OR7234', customer: 'Tom Hardy', item: 'Sony Headphones', status: 'Processing', color: 'midnight-primary', amount: '$159.99', date: '26 Sep 2025'},
+                {id: 'OR8456', customer: 'Lisa Anderson', item: 'Gaming Keyboard', status: 'Shipped', color: 'midnight-success', amount: '$89.99', date: '26 Sep 2025'}
+            ];
+            orders.forEach(o => {
+                $("#ordersTable tbody").append(`<tr>
+                    <td><a href="#"><strong>${o.id}</strong></a></td>
+                    <td>${o.customer}</td>
+                    <td>${o.item}</td>
+                    <td><span class="badge badge-${o.color}">${o.status}</span></td>
+                    <td><strong>${o.amount}</strong></td>
+                    <td><small class="text-muted">${o.date}</small></td>
+                </tr>`);
+            });
+        });
+    </script>
+}
